@@ -1,0 +1,82 @@
+import os
+import pandas as pd
+import matplotlib.pyplot as plt
+
+def generate_report():
+    data_dir = 'data'
+    reports_dir = 'reports'
+    os.makedirs(reports_dir, exist_ok=True)
+
+    print("1. Veriler okunuyor...")
+    metrics_df = pd.read_csv(os.path.join(data_dir, 'metrics.csv'))
+    processes_df = pd.read_csv(os.path.join(data_dir, 'processes.csv'))
+
+    log_counts = {'ERROR': 0, 'WARNING': 0, 'INFO': 0}
+    with open(os.path.join(data_dir, 'log_summary.txt'), 'r', encoding='utf-8') as f:
+        for line in f:
+            if 'ERROR Sayisi:' in line:
+                log_counts['ERROR'] = int(line.split(':')[1].strip())
+            elif 'WARNING Sayisi:' in line:
+                log_counts['WARNING'] = int(line.split(':')[1].strip())
+            elif 'INFO Sayisi:' in line:
+                log_counts['INFO'] = int(line.split(':')[1].strip())
+
+    print("2. Grafikler çiziliyor...")
+    # CPU ve RAM Zamandizini Grafiği
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.plot(metrics_df['timestamp'], metrics_df['cpu_percent'], label='CPU (%)', color='#d55e00', marker='o')
+    ax.plot(metrics_df['timestamp'], metrics_df['ram_percent'], label='RAM (%)', color='#0072b2', marker='s')
+    ax.set_title('Sistem Kaynak Kullanımı')
+    ax.set_xlabel('Zaman')
+    ax.set_ylabel('Kullanım Yüzdesi (%)')
+    ax.set_ylim(0, 100)
+    ax.legend()
+    plt.tight_layout()
+    plt.savefig(os.path.join(reports_dir, 'cpu_ram_grafik.png'), dpi=150)
+    plt.close(fig)
+
+    # Log Dağılım Grafiği
+    fig, ax = plt.subplots(figsize=(6, 4))
+    ax.bar(log_counts.keys(), log_counts.values(), color=['#d55e00', '#e69f00', '#009e73'])
+    ax.set_title('Log Dağılımı')
+    ax.set_ylabel('Adet')
+    plt.tight_layout()
+    plt.savefig(os.path.join(reports_dir, 'log_grafik.png'), dpi=150)
+    plt.close(fig)
+
+    print("3. HTML Raporu üretiliyor...")
+    avg_cpu = metrics_df['cpu_percent'].mean()
+    avg_ram = metrics_df['ram_percent'].mean()
+
+    html_content = f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem İzleme Raporu</title>
+    <style>
+        body {{ font-family: Arial, sans-serif; margin: 30px; background: #f4f4f9; }}
+        .card {{ background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }}
+        h1 {{ color: #0072b2; }}
+        img {{ width: 45%; margin-right: 2%; border-radius: 5px; }}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>📊 Sistem İzleme ve Log Analiz Raporu</h1>
+        <p><b>Hazırlayan:</b> Hale (Raporlama ve Görselleştirme Sorumlusu)</p>
+        <p><b>Ortalama CPU Kullanımı:</b> %{avg_cpu:.1f} | <b>Ortalama RAM Kullanımı:</b> %{avg_ram:.1f}</p>
+        <hr>
+        <h3>Grafikler</h3>
+        <img src="cpu_ram_grafik.png" alt="CPU RAM">
+        <img src="log_grafik.png" alt="Log Dağılımı">
+    </div>
+</body>
+</html>"""
+
+    with open(os.path.join(reports_dir, 'rapor.html'), 'w', encoding='utf-8') as f:
+        f.write(html_content)
+
+    print("✅ İşlem tamamlandı! Çıktılar 'reports/' klasörüne kaydedildi.")
+
+if __name__ == '__main__':
+    generate_report()
