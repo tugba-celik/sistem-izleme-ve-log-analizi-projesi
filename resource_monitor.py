@@ -3,7 +3,7 @@ from datetime import datetime
 import psutil
 
 sonuclar = "data/metrics.csv"
-olcum_araligi = 2     
+olcum_araligi = 1     
 olcum_sayisi = 20      
 
 
@@ -21,9 +21,10 @@ def sistemi_izle():
     print(f"\n- Veriler '{sonuclar}' dosyasına kaydedilecek.\n")
     onceki_disk_mb = disk_toplam_mb_al()
 
-    with open(sonuclar, mode="w", newline="", encoding="utf-8") as dosya:
+    with open(sonuclar, mode="a", newline="", encoding="utf-8") as dosya:
         yazici = csv.writer(dosya)
-        yazici.writerow(["timestamp", "cpu_percent", "ram_percent", "disk_io_mb"])
+        if dosya_bos:
+            yazici.writerow(["timestamp", "cpu_percent", "ram_percent", "disk_io_mb"])
 
         try:
             for adim in range(1, olcum_sayisi + 1):
