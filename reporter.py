@@ -9,6 +9,7 @@ def generate_report():
 
     print("1. Veriler okunuyor...")
     metrics_df = pd.read_csv(os.path.join(data_dir, 'metrics.csv'))
+    metrics_df = metrics_df.tail(20)
     processes_df = pd.read_csv(os.path.join(data_dir, 'processes.csv'))
 
     log_counts = {'ERROR': 0, 'WARNING': 0, 'INFO': 0}
@@ -50,6 +51,8 @@ def generate_report():
     avg_cpu = metrics_df['cpu_percent'].mean()
     avg_ram = metrics_df['ram_percent'].mean()
 
+    processes_html = processes_df.tail(10).to_html(index=False, border=1)
+
     html_content = f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -68,6 +71,9 @@ def generate_report():
         <p><b>Ortalama CPU Kullanımı:</b> %{avg_cpu:.1f} | <b>Ortalama RAM Kullanımı:</b> %{avg_ram:.1f}</p>
         <hr>
         <h3>Grafikler</h3>
+        <hr>
+        <h3>Süreç İzleme Tablosu</h3>
+        {processes_html}
         <img src="cpu_ram_grafik.png" alt="CPU RAM">
         <img src="log_grafik.png" alt="Log Dağılımı">
     </div>
