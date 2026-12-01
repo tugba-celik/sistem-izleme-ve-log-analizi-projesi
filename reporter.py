@@ -65,7 +65,6 @@ def generate_report():
 <body>
     <div class="card">
         <h1>📊 Sistem İzleme ve Log Analiz Raporu</h1>
-        <p><b>Hazırlayan:</b> Hale (Raporlama ve Görselleştirme Sorumlusu)</p>
         <p><b>Ortalama CPU Kullanımı:</b> %{avg_cpu:.1f} | <b>Ortalama RAM Kullanımı:</b> %{avg_ram:.1f}</p>
         <hr>
         <h3>Grafikler</h3>
