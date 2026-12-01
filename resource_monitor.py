@@ -1,4 +1,5 @@
 import csv
+import os
 from datetime import datetime
 import psutil
 
@@ -20,7 +21,8 @@ def sistemi_izle():
     print("\n- Sistem izleme başlatıldı. (Erken durdurmak için -> Ctrl+C )")
     print(f"\n- Veriler '{sonuclar}' dosyasına kaydedilecek.\n")
     onceki_disk_mb = disk_toplam_mb_al()
-
+    
+    dosya_bos = not os.path.exists(sonuclar) or os.path.getsize(sonuclar) == 0
     with open(sonuclar, mode="a", newline="", encoding="utf-8") as dosya:
         yazici = csv.writer(dosya)
         if dosya_bos:
