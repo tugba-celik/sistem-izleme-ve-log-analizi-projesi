@@ -22,9 +22,15 @@ bash run.sh
 ```
 
 **Windows kullanıcıları:**
-Projede Bash betikleri yer aldığı için komutları **WSL (Ubuntu)** veya **Git Bash** terminali üzerinden çalıştırın:
+- **Tüm projeyi (Bash dahil) çalıştırmak için:** Komutları **WSL (Ubuntu)** veya **Git Bash** terminali üzerinden çalıştırın:
 ```bash
 bash run.sh
+```
+- **Yalnızca Python modüllerini çalıştırmak için:** WSL veya Git Bash kurmadan doğrudan **PowerShell** veya **CMD** üzerinden çalıştırabilirsiniz:
+```powershell
+python resource_monitor.py
+python process_monitor.py
+python reporter.py
 ```
 
 İşlem tamamlandığında `reports/rapor.html` dosyasını tarayıcınızda açarak grafikleri ve sonuçları görüntüleyebilirsiniz.
