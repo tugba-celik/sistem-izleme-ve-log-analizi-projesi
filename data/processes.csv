@@ -1,4 +1,0 @@
-<pid,name,cpu_percent,memory_percent,status
-1024,python3,45.2,18.5,running
-2048,chrome,28.4,24.2,running
-3072,bash,5.1,2.0,running

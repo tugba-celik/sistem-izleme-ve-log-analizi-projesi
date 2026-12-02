@@ -1,5 +1,0 @@
-LOG ANALIZ OZET RAPORU
-----------------------
-ERROR Sayisi: 14
-WARNING Sayisi: 32
-INFO Sayisi: 1404

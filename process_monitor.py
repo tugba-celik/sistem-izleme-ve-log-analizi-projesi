@@ -5,7 +5,7 @@ from pathlib import Path
 import psutil
 
 BASE_DIR = Path(__file__).resolve().parent
-CSV_PATH = BASE_DIR / "processes.csv"
+CSV_PATH = BASE_DIR / "data" / "processes.csv"
 CSV_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 ESIK_DEGER = 80.0

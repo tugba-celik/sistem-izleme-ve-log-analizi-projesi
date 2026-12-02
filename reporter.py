@@ -10,7 +10,11 @@ def generate_report():
     print("1. Veriler okunuyor...")
     metrics_df = pd.read_csv(os.path.join(data_dir, 'metrics.csv'))
     metrics_df = metrics_df.tail(20)
-    processes_df = pd.read_csv(os.path.join(data_dir, 'processes.csv'))
+    processes_path = os.path.join(data_dir, 'processes.csv')
+    if os.path.exists(processes_path) and os.path.getsize(processes_path) > 0:
+        processes_df = pd.read_csv(processes_path)
+    else:
+        processes_df = pd.DataFrame()
 
     log_counts = {'ERROR': 0, 'WARNING': 0, 'INFO': 0}
     with open(os.path.join(data_dir, 'log_summary.txt'), 'r', encoding='utf-8') as f:
@@ -51,7 +55,10 @@ def generate_report():
     avg_cpu = metrics_df['cpu_percent'].mean()
     avg_ram = metrics_df['ram_percent'].mean()
 
-    processes_html = processes_df.tail(10).to_html(index=False, border=1)
+    if not processes_df.empty:
+        processes_html = processes_df.tail(10).to_html(index=False, border=1)
+    else:
+        processes_html = "<p>Henüz süreç verisi bulunamadı.</p>"
 
     html_content = f"""<!DOCTYPE html>
 <html lang="tr">

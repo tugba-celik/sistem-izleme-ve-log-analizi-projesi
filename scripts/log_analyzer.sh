@@ -3,7 +3,7 @@
 
 # Log Analiz Araci
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 LOG_FILE="$PROJECT_DIR/data/system.log"
@@ -20,12 +20,16 @@ if [ ! -f "$LOG_FILE" ]; then
 fi
 # Log analiz fonksiyonu
 analyze_logs() {
+    # Sistemde journalctl aktifse son 20 gercek sistem logunu otomatik cek
+    if command -v journalctl >/dev/null 2>&1 && journalctl -n 1 --no-pager >/dev/null 2>&1; then
+        journalctl -n 20 --no-pager > "$LOG_FILE"
+    fi
 
 # Log seviyelerini saymak için grep kullanımı
-ERROR_COUNT=$(grep -c "ERROR" "$LOG_FILE")
-WARNING_COUNT=$(grep -c "WARNING" "$LOG_FILE")
-INFO_COUNT=$(grep -c "INFO" "$LOG_FILE")
-CRITICAL_COUNT=$(grep -c "CRITICAL" "$LOG_FILE")
+ERROR_COUNT=$(grep -ic "ERROR" "$LOG_FILE")
+WARNING_COUNT=$(grep -ic "WARNING" "$LOG_FILE")
+INFO_COUNT=$(grep -ic "INFO" "$LOG_FILE")
+CRITICAL_COUNT=$(grep -ic "CRITICAL" "$LOG_FILE")
 
 echo ""
 echo "LOG ANALIZ SONUCLARI"

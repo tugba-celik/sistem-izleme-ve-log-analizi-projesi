@@ -13,9 +13,105 @@
 <body>
     <div class="card">
         <h1>📊 Sistem İzleme ve Log Analiz Raporu</h1>
-        <p><b>Ortalama CPU Kullanımı:</b> %0.8 | <b>Ortalama RAM Kullanımı:</b> %20.9</p>
+        <p><b>Ortalama CPU Kullanımı:</b> %0.4 | <b>Ortalama RAM Kullanımı:</b> %17.8</p>
         <hr>
         <h3>Grafikler</h3>
+        <hr>
+        <h3>Süreç İzleme Tablosu</h3>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>time</th>
+      <th>pid</th>
+      <th>name</th>
+      <th>cpu_percent</th>
+      <th>memory_percent</th>
+      <th>status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-12-02 12:47:44</td>
+      <td>6508</td>
+      <td>python3</td>
+      <td>3.9</td>
+      <td>0.09</td>
+      <td>NORMAL</td>
+    </tr>
+    <tr>
+      <td>2026-12-02 12:47:44</td>
+      <td>652</td>
+      <td>MainThread</td>
+      <td>2.0</td>
+      <td>0.51</td>
+      <td>NORMAL</td>
+    </tr>
+    <tr>
+      <td>2026-12-02 12:47:44</td>
+      <td>1</td>
+      <td>systemd</td>
+      <td>0.0</td>
+      <td>0.10</td>
+      <td>NORMAL</td>
+    </tr>
+    <tr>
+      <td>2026-12-02 12:47:44</td>
+      <td>2</td>
+      <td>init-systemd(Ub</td>
+      <td>0.0</td>
+      <td>0.02</td>
+      <td>NORMAL</td>
+    </tr>
+    <tr>
+      <td>2026-12-02 12:47:44</td>
+      <td>3</td>
+      <td>init-watcher</td>
+      <td>0.0</td>
+      <td>0.01</td>
+      <td>NORMAL</td>
+    </tr>
+    <tr>
+      <td>2026-12-02 12:47:44</td>
+      <td>976</td>
+      <td>MainThread</td>
+      <td>0.0</td>
+      <td>6.48</td>
+      <td>NORMAL</td>
+    </tr>
+    <tr>
+      <td>2026-12-02 12:47:44</td>
+      <td>601</td>
+      <td>MainThread</td>
+      <td>0.0</td>
+      <td>4.70</td>
+      <td>NORMAL</td>
+    </tr>
+    <tr>
+      <td>2026-12-02 12:47:44</td>
+      <td>587</td>
+      <td>MainThread</td>
+      <td>0.0</td>
+      <td>1.01</td>
+      <td>NORMAL</td>
+    </tr>
+    <tr>
+      <td>2026-12-02 12:47:44</td>
+      <td>519</td>
+      <td>MainThread</td>
+      <td>0.0</td>
+      <td>0.91</td>
+      <td>NORMAL</td>
+    </tr>
+    <tr>
+      <td>2026-12-02 12:47:44</td>
+      <td>2180</td>
+      <td>MainThread</td>
+      <td>0.0</td>
+      <td>0.78</td>
+      <td>NORMAL</td>
+    </tr>
+  </tbody>
+</table>
         <img src="cpu_ram_grafik.png" alt="CPU RAM">
         <img src="log_grafik.png" alt="Log Dağılımı">
     </div>
